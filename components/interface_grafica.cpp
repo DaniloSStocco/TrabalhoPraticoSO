@@ -26,18 +26,23 @@
 //     }
 // }
 
-class Tela {
-public:
-    Tela() {
-        cout << "\033[?25l"; // esconde cursor
-    }
-    void apagar();
-    void atualizar_tela() {
-        mover_cursor();
-        std::cout << "a" << endl;
-    }
-private:
-    void mover_cursor() {
-        cout << "\033[H";
-    }
-};
+Tela::Tela() {
+    cout << "\033[?25l"; // esconde cursor
+}
+Tela::~Tela() {
+    apagar();
+    cout << "\033[?25h";
+}
+
+void Tela::apagar() {
+    cout << "\033[2J\033[1;1H";
+}
+
+void Tela::atualizar_tela() {
+    mover_cursor();
+    cout << "a" << endl;
+}
+
+void Tela::mover_cursor() {
+    cout << "\033[H";
+}

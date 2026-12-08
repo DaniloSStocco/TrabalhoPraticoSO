@@ -5,3 +5,5 @@
 #include <semaphore>
 #include <thread>
 #include <chrono>
+
+using namespace std;

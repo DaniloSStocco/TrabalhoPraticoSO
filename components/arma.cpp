@@ -8,8 +8,8 @@ class Arma{
     Coordenada tiro(){
         if(this->nBalas > 0){
             this->nBalas--;
-            return this.mira;
+            return this->mira;
         }
         printf("\nSem balas");
     }
-}
+};

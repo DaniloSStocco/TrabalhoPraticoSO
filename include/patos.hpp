@@ -12,6 +12,7 @@ class Pato {
         Pato();
 
         void nascer(Coordenada coord);
+        //voar
         void morrer();
 };
 
