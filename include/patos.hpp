@@ -1,10 +1,17 @@
 #pragma once
-#include "bibliotecas.hpp"
+
+#include "coordenada.hpp"
+#include "equacao_mov.hpp"
 
 class Pato {
-    Coordenada coord;
-    Direcao
-    Equation 
-    bool vivo;
-}
+    public:
+        Coordenada coord;
+        EquacaoMov eq;
+        bool vivo;
+
+        Pato();
+
+        void nascer(Coordenada coord);
+        void morrer();
+};
 
