@@ -87,3 +87,16 @@ void Pato::vilarFlango() {
     // usa se tiver animação, mas acho q nn
     //animação de morte?
 }
+
+void Pato::rebater(int x){
+    x0 = x;
+    coord.x = x;
+    vel*= -1;
+    nascimento = std::chrono::steady_clock::now();
+
+    float fposY = randomizar(1.0, 19.0);
+    float fposX = 32.0 - x;
+    Coordenada cF((int)fposX, (int)fposY);
+
+    eq.calcularDoisPontos(coord, cF);
+}

@@ -67,9 +67,10 @@ void GameManager::atualizar_patos() {
             int y = patos[i].coord.y;
 
             // saiu da tela (18x32 -> X entre 1..32, Y entre 1..18)
-            if (x < 1 || x > 32 || y < 1 || y > 18) {
-                patos.erase(patos.begin() + i);
-                limitador_pato.release();
+            if(x <= 4 && patos[i].vel < 0){
+                patos[i].rebater(4);
+            }else if(x >= 30 && patos[i].vel > 0){
+                patos[i].rebater(29);
             }
         }
 
