@@ -9,12 +9,25 @@ GameManager::GameManager() {
     processos.push_back(thread(&GameManager::gerar_patos, this));
     processos.push_back(thread(&GameManager::atualizar_patos, this));
     processos.push_back(thread(&GameManager::renderizar_tela, this));
+    processos.push_back(thread(&GameManager::receber_entrada, this));
+}
+
+void GameManager::receber_entrada(){
+    while(jogo_rodando){
+        arma.nBalas = 10;
+        char at = input.ler_tecla();
+        if(at == 'A' || at == 'a') arma.mover_mira(-1,0);
+        if(at == 'D' || at == 'd') arma.mover_mira(1,0);
+        if(at == 'W' || at == 'w') arma.mover_mira(0,-1);
+        if(at == 'S' || at == 's') arma.mover_mira(0,1);
+        if(at == ' ' || at == '\n' || at == '\r') atirar();
+    }
 }
 
 void GameManager::renderizar_tela() {
     while (jogo_rodando) {
         mutex_patos.acquire();
-        tela.atualizar_tela(patos);
+        tela.atualizar_tela(patos, arma.mira);// acho q ss
         mutex_patos.release();
 
         this_thread::sleep_for(chrono::milliseconds(33)); // aprox 30 fps
@@ -75,3 +88,25 @@ GameManager::~GameManager() {
         }
     }
 }
+
+void GameManager::atirar() {
+    if(arma.nBalas > 0){
+        arma.nBalas--;
+        
+        mutex_patos.acquire();
+
+        for(int i = (int)patos.size() - 1; i >= 0; i--) {
+            Coordenada coord = patos[i].coord;
+            if(arma.checar_acerto(coord)){
+                patos[i].vilarFlango();
+                patos.erase(patos.begin() + i);
+                limitador_pato.release();
+            }
+        }
+
+        mutex_patos.release();
+
+        return;
+    }
+
+};

@@ -42,7 +42,48 @@ void Pato::atualizar(float tempoDecorrido) {
     coord.y = (int)novoY;
 }
 
+//feito separando a matriz das linhas pq o C++ reclama
+void Pato::imprimirPato(char matriz[][34], int nlinhas){
+    int px = coord.x; 
+    int py = coord.y;
+    if(vel > 0){
+        //      -//\º>
+        int i = -3;
+        matriz[py][px+i] = '-'; i++;
+        if(px%2 == 0){
+            matriz[py][px+i] = '/'; i++;
+            matriz[py][px+i] = '/'; i++;
+            matriz[py][px+i] = '\\'; i++;
+        }
+        else{
+            matriz[py][px+i] = '\\'; i++;
+            matriz[py][px+i] = '\\'; i++;
+            matriz[py][px+i] = '/'; i++;
+        }
+        matriz[py][px+i] = 'o'; i++;
+        matriz[py][px+i] = '>';
+    }
+    else{
+        //      <º/\\-
+        int i = -3;
+        matriz[py][px+i] = '<'; i++;
+        matriz[py][px+i] = 'o'; i++;
+        if(px%2 == 0){
+            matriz[py][px+i] = '/'; i++;
+            matriz[py][px+i] = '\\'; i++;
+            matriz[py][px+i] = '\\'; i++;
+        }
+        else{
+            matriz[py][px+i] = '\\'; i++;
+            matriz[py][px+i] = '/'; i++;
+            matriz[py][px+i] = '/'; i++;
+        }
+        matriz[py][px+i] = '-';
+    }
+}
+
 void Pato::vilarFlango() {
     vivo = false;
     // usa se tiver animação, mas acho q nn
+    //animação de morte?
 }

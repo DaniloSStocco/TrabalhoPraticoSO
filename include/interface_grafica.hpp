@@ -2,10 +2,11 @@
 
 #include "bibliotecas.hpp"
 #include "patos.hpp"
+#include "arma.hpp"
 
 class Tela {
 private:
-    string pegar_jogo(const vector<Pato>& patos);
+    string pegar_jogo(vector<Pato>& patos, Coordenada mira);
     void mover_cursor();
 
 public:
@@ -13,5 +14,5 @@ public:
     ~Tela();
 
     void apagar();
-    void atualizar_tela(const vector<Pato>& patos);
+    void atualizar_tela(vector<Pato>& patos, Coordenada mira);
 };

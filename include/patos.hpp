@@ -14,9 +14,7 @@ class Pato {
 
         Pato();
         void atualizar(float tempoDecorrido);
+        void imprimirPato(char matriz[][34], int nlinhas);
         void vilarFlango();
-        // void nascer(Coordenada coord);
-        // //voar
-        // void morrer();
 };
 
