@@ -20,6 +20,7 @@ $(OBJ_DIR)/%.o: %.cpp
 
 clean:
 	rm -rf $(OBJ_DIR) $(TARGET)
+	clear
 
 run: all
 	./$(TARGET)

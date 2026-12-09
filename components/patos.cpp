@@ -9,6 +9,8 @@ float randomizar(float min, float max) {
 
 Pato::Pato() {
     // tela é 20x34 (18x32 + bordas
+
+    nascimento = std::chrono::steady_clock::now();
     vivo = true;
     float posY = randomizar(1.0, 19.0);
     float posX;
@@ -19,6 +21,8 @@ Pato::Pato() {
         posX = 31.0;
         vel = -1.0;
     }
+
+    x0 = posX;
     coord = Coordenada((int)posX, (int)posY);
     
 
@@ -31,7 +35,7 @@ Pato::Pato() {
 }
 
 void Pato::atualizar(float tempoDecorrido) {
-    float novoX = x0 + (velocidade * tempoDecorrido);
+    float novoX = x0 + (vel * tempoDecorrido);
     float novoY = eq.res(novoX);
 
     coord.x = (int)novoX;
