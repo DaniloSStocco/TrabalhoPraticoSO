@@ -3,7 +3,7 @@
 
 class GameManager{
 private:
-    counting_semaphore<3> limitador_pato(3);
+    counting_semaphore<3> limitador_pato{3};
     vector<thread> processos;
 public:
     GameManager();

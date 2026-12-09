@@ -8,11 +8,13 @@ class Pato {
         Coordenada coord;
         EquacaoMov eq;
         bool vivo;
+        float vel;
 
         Pato();
-
-        void nascer(Coordenada coord);
-        //voar
-        void morrer();
+        void atualizar(float tempoDecorrido);
+        void virarFlango();
+        // void nascer(Coordenada coord);
+        // //voar
+        // void morrer();
 };
 

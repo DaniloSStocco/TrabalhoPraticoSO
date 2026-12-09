@@ -1,4 +1,5 @@
-
+#pragma once
+#include "coordenada.hpp"
 
 class Arma{
 public:
@@ -7,4 +8,4 @@ public:
 
     //Retorna a mira e reduz uma bala
     Coordenada tiro();
-}
+};

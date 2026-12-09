@@ -8,11 +8,16 @@
 
 GameManager::GameManager() {
     //instanciar elementos: arma e patos
-    counting_semaphore <3> limitador_pato(3);
+    
 }
 
 void GameManager::atualizar_pato(Pato pato) {
+    limitador_pato.acquire();
+
+    
     // acquire semaforo
     // atualiza patos
     // release semaforo
+    limitador_pato.release();
+    return;
 }

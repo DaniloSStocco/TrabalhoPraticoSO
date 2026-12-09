@@ -1,18 +1,13 @@
 #pragma once
 
-#include <iostream>
-#include <vector>
-#include <semaphore>
-#include <thread>
-#include <chrono>
-
+#include "bibliotecas.hpp"
 
 class Coordenada{
 public:
     int x;
     int y;
+    Coordenada(int x = 0, int y = 0);
+    
 
-    Coordenada(int x, int y);
-
-    Coordenada mover(int xi, int yi);
+    // Coordenada mover(int xi, int yi);
 };

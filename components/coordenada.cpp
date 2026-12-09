@@ -1,7 +1,6 @@
-#include "../include/coordenada.hpp"
+#include "coordenada.hpp"
 
-Coordenada::Coordenada(int x, int y)
-{
+Coordenada::Coordenada(int x, int y) {
     this->x = x;
     this->y = y;
 }
