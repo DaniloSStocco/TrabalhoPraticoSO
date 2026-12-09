@@ -1,14 +1,20 @@
 #pragma once
-#include <termios.h>
+#include <cstdlib>
 #include <unistd.h>
 
 class Input {
-private:
-    struct termios config_original;
-
 public:
-    Input();
-    ~Input();
+    Input() {
+        system("stty -icanon -echo min 0 time 1");
+    }
 
-    char ler_tecla();
+    ~Input() {
+        system("stty sane");
+    }
+
+    char ler_tecla() {
+        char c = '\0';
+        read(STDIN_FILENO, &c, 1);
+        return c;
+    }
 };
