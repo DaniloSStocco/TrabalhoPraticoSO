@@ -12,7 +12,7 @@ class Pato {
 
         Pato();
         void atualizar(float tempoDecorrido);
-        void virarFlango();
+        void vilarFlango();
         // void nascer(Coordenada coord);
         // //voar
         // void morrer();
