@@ -26,7 +26,7 @@ Pato::Pato() {
     coord = Coordenada((int)posX, (int)posY);
     
 
-    float fposY = randomizar(1.0, 19.0);
+    float fposY = randomizar(3.0, 17.0);
     float fposX = 32.0 - posX; // se for 31 vira 1, se for 1 vira 31
     Coordenada cF((int)fposX, (int)fposY);
 
@@ -47,38 +47,66 @@ void Pato::imprimirPato(char matriz[][34], int nlinhas){
     int px = coord.x; 
     int py = coord.y;
     if(vel > 0){
-        //      -//\º>
-        int i = -3;
-        matriz[py][px+i] = '-'; i++;
-        if(px%2 == 0){
-            matriz[py][px+i] = '/'; i++;
-            matriz[py][px+i] = '/'; i++;
-            matriz[py][px+i] = '\\'; i++;
+        /*      -//\o>
+        //      //  \\  */
+        matriz[py][px-3] = '-';
+        if(px%4 < 2){
+            matriz[py][px-2] = '/'; 
+            matriz[py][px-1] = '/';
+            matriz[py][px] = '\\'; 
+
+            matriz[py+1][px-3] = '/';
+            matriz[py+1][px-2] = '/';
+
+            matriz[py+1][px+1] = '\\';
+            matriz[py+1][px+2] = '\\';
         }
+        //      \\  //
+        //      -\\/o>
         else{
-            matriz[py][px+i] = '\\'; i++;
-            matriz[py][px+i] = '\\'; i++;
-            matriz[py][px+i] = '/'; i++;
+            matriz[py][px-2] = '\\'; 
+            matriz[py][px-1] = '\\';
+            matriz[py][px] = '/'; 
+
+            matriz[py-1][px-3] = '\\';
+            matriz[py-1][px-2] = '\\';
+
+            matriz[py-1][px+1] = '/';
+            matriz[py-1][px+2] = '/';
         }
-        matriz[py][px+i] = 'o'; i++;
-        matriz[py][px+i] = '>';
+        matriz[py][px+1] = 'o';
+        matriz[py][px+2] = '>';
     }
     else{
-        //      <º/\\-
-        int i = -3;
-        matriz[py][px+i] = '<'; i++;
-        matriz[py][px+i] = 'o'; i++;
-        if(px%2 == 0){
-            matriz[py][px+i] = '/'; i++;
-            matriz[py][px+i] = '\\'; i++;
-            matriz[py][px+i] = '\\'; i++;
+        /*/      <o/\\-
+        //       //  \\ */
+        matriz[py][px-3] = '<'; 
+        matriz[py][px-2] = 'o'; 
+        if(px%4 < 2){
+            matriz[py][px-1] = '/'; 
+            matriz[py][px] = '\\'; 
+            matriz[py][px+1] = '\\'; 
+
+            matriz[py+1][px-3] = '/';
+            matriz[py+1][px-2] = '/';
+
+            matriz[py+1][px+1] = '\\';
+            matriz[py+1][px+2] = '\\';
         }
+        //      \\  //
+        //      <o\//-
         else{
-            matriz[py][px+i] = '\\'; i++;
-            matriz[py][px+i] = '/'; i++;
-            matriz[py][px+i] = '/'; i++;
+            matriz[py][px-1] = '\\'; 
+            matriz[py][px] = '/'; 
+            matriz[py][px+1] = '/';
+
+            matriz[py-1][px-3] = '\\';
+            matriz[py-1][px-2] = '\\';
+
+            matriz[py-1][px+1] = '/';
+            matriz[py-1][px+2] = '/';
         }
-        matriz[py][px+i] = '-';
+        matriz[py][px+2] = '-';
     }
 }
 
@@ -94,7 +122,7 @@ void Pato::rebater(int x){
     vel*= -1;
     nascimento = std::chrono::steady_clock::now();
 
-    float fposY = randomizar(1.0, 19.0);
+    float fposY = randomizar(3.0, 17.0);
     float fposX = 32.0 - x;
     Coordenada cF((int)fposX, (int)fposY);
 

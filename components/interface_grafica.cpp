@@ -18,7 +18,8 @@ void Tela::mover_cursor() {
     cout << "\033[H";
 }
 
-string Tela::pegar_jogo(vector<Pato>& patos, Coordenada mira) {
+string Tela::pegar_jogo(vector<Pato>& patos, Arma arma, Estatistica estat) {
+    Coordenada mira = arma.mira;
     char matriz[20][34];
 
     for (int y = 0; y < 20; y++) {
@@ -36,10 +37,7 @@ string Tela::pegar_jogo(vector<Pato>& patos, Coordenada mira) {
         int px = patos[i].coord.x;
         int py = patos[i].coord.y;
 
-        //if (px >= 1 && px <= 32 && py >= 1 && py <= 18) { //se o pato está dentro da área do jogo
-        if (px >= 4 && px <= 29 && py >= 1 && py <= 18) {
-            //imprimir pato
-            //matriz[py][px] = 'P';
+        if (px >= 4 && px <= 29 && py >= 2 && py <= 17) {
             patos[i].imprimirPato(matriz, 20);
 
         }
@@ -49,19 +47,25 @@ string Tela::pegar_jogo(vector<Pato>& patos, Coordenada mira) {
     } else {
         matriz[mira.y][mira.x] = '+';
     }
+
     // Converte a matriz para uma única string
     string quadro = "";
     for (int y = 0; y < 20; y++) {
         for (int x = 0; x < 34; x++) {
             quadro += matriz[y][x];
         }
+        if(y == 6) quadro += "        Rodada: " + to_string(estat.rodadaat);
+        else if(y == 9) quadro += "        Patos: " + to_string(estat.meta_patos - estat.patos_mortos) + "              ";
+        else if(y == 12) quadro += "        Balas: " + to_string(arma.nBalas) + "           ";
+        else if(y == 15) quadro += "        Tempo: " + to_string((int)round(estat.tempo_limite - estat.tempo_at)) + "         ";
+
         quadro += '\n';
     }
 
     return quadro;
 }
 
-void Tela::atualizar_tela(vector<Pato>& patos, Coordenada mira) {
+void Tela::atualizar_tela(vector<Pato>& patos, Arma arma, Estatistica estat) {
     mover_cursor();
-    cout << pegar_jogo(patos,mira) << flush;
+    cout << pegar_jogo(patos, arma, estat) << flush;
 }
