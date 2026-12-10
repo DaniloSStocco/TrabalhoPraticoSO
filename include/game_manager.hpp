@@ -28,4 +28,5 @@ public:
     void atirar();
     void receber_entrada();
     void passar_rodada();
+    string get_mensagem_final();
 };

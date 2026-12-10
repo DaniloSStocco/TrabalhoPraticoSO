@@ -20,10 +20,26 @@ void GameManager::receber_entrada(){
     while(esta_rodando()) {
         char at = input.ler_tecla();
         if (!esta_rodando()) break;
-        if(at == 'A' || at == 'a') arma.mover_mira(-1,0);
-        if(at == 'D' || at == 'd') arma.mover_mira(1,0);
-        if(at == 'W' || at == 'w') arma.mover_mira(0,-1);
-        if(at == 'S' || at == 's') arma.mover_mira(0,1);
+        if(at == 'A' || at == 'a') { 
+            mutex_estat.acquire();
+            arma.mover_mira(-1,0);
+            mutex_estat.release();
+        }
+        if(at == 'D' || at == 'd') { 
+            mutex_estat.acquire();
+            arma.mover_mira(1,0);
+            mutex_estat.release();
+        }
+        if(at == 'W' || at == 'w') { 
+            mutex_estat.acquire();
+            arma.mover_mira(0,-1);
+            mutex_estat.release();
+        }
+        if(at == 'S' || at == 's') { 
+            mutex_estat.acquire();
+            arma.mover_mira(0,1);
+            mutex_estat.release();
+        }
         if(at == ' ' || at == '\n' || at == '\r') atirar();
     }
 }
@@ -53,8 +69,10 @@ void GameManager::gerar_patos() {
 
         mutex_estat.acquire();
         int delay_atual = estat.delayger;
-        bool pode_gerar = (estat.patos_mortos + estat.patos_tela_at < estat.meta_patos);
-        if(pode_gerar){
+        bool limite_rodada_ok = (estat.rodadaat != 5 || estat.patos_tela_at < 1);
+        bool pode_gerar = limite_rodada_ok && (estat.patos_mortos + estat.patos_tela_at < estat.meta_patos);
+        
+        if (pode_gerar) {
             mutex_patos.acquire();
             patos.push_back(Pato());
             mutex_patos.release();
@@ -62,7 +80,7 @@ void GameManager::gerar_patos() {
         }
         mutex_estat.release();
 
-        if(!pode_gerar){
+        if (!pode_gerar) {
             limitador_pato.release();
             this_thread::sleep_for(chrono::milliseconds(50));
             continue;
@@ -102,15 +120,13 @@ void GameManager::atualizar_patos() {
             mutex_patos.acquire();
             passar_rodada();
             mutex_patos.release();
-        }else if(estat.tempo_at > estat.tempo_limite || arma.nBalas <= 0){
+        }else if (estat.tempo_at > estat.tempo_limite || arma.nBalas <= 0) {
             estat.jogo_rodando = false;
-            limitador_pato.release(1);
-            cout << "GAME OVER! Pressione qualquer tecla para sair...\n";
+            estat.mensagem_final = "GAME OVER! Pressione qualquer tecla para sair...\n";
         }
-        if(estat.rodadaat == 9){
+        if (estat.rodadaat == 9) {
             estat.jogo_rodando = false;
-            limitador_pato.release(1);
-            cout << "Você venceu, obrigado por jogar nosso jogo :) Pressione qualquer tecla para sair...\n";
+            estat.mensagem_final = "Você venceu, obrigado por jogar nosso jogo :) Pressione qualquer tecla para sair...\n";
         }
         mutex_estat.release();
 
@@ -141,14 +157,18 @@ bool GameManager::esta_rodando() {
 
 void GameManager::atirar() {
     mutex_estat.acquire();
+    if (!estat.jogo_rodando) {
+        mutex_estat.release();
+        return;
+    }
     mutex_patos.acquire();
 
-    if(arma.nBalas > 0){
+    if (arma.nBalas > 0) {
         arma.nBalas--;
 
-        for(int i = (int)patos.size() - 1; i >= 0; i--) {
+        for (int i = (int)patos.size() - 1; i >= 0; i--) {
             Coordenada coord = patos[i].coord;
-            if(arma.checar_acerto(coord)){
+            if (arma.checar_acerto(coord)) {
                 patos[i].vilarFlango();
 
                 estat.patos_mortos++;
@@ -162,6 +182,13 @@ void GameManager::atirar() {
 
     mutex_patos.release();
     mutex_estat.release();
+}
+
+string GameManager::get_mensagem_final() {
+    mutex_estat.acquire();
+    string msg = estat.mensagem_final;
+    mutex_estat.release();
+    return msg;
 }
 
 void GameManager::passar_rodada(){
@@ -184,7 +211,6 @@ void GameManager::passar_rodada(){
         estat.delayger = 300;
         estat.tempo_limite = 60;
     }else if(estat.rodadaat == 5){
-        for (int i = 0; i < 4; i++) limitador_pato.try_acquire(); // não trava se estiver em 0
         estat.meta_patos = 3;
         arma.nBalas = 4;
         estat.tempo_limite = 40;

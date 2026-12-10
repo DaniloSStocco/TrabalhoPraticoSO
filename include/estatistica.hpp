@@ -15,4 +15,5 @@ public:
     float tempo_limite = 30;
     float tempo_at = 0;
     int delayger = 800;
+    string mensagem_final = "";
 };
