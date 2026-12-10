@@ -12,7 +12,7 @@ Pato::Pato() {
 
     nascimento = std::chrono::steady_clock::now();
     vivo = true;
-    float posY = randomizar(1.0, 19.0);
+    float posY = randomizar(2.0, 17.0);
     float posX;
     if(randomizar(0.0, 1.0) > 0.5) {
         posX = 1.0;
@@ -43,7 +43,7 @@ void Pato::atualizar(float tempoDecorrido) {
 }
 
 //feito separando a matriz das linhas pq o C++ reclama
-void Pato::imprimirPato(char matriz[][34], int nlinhas){
+void Pato::imprimirPato(char matriz[][34], [[maybe_unused]] int nlinhas){
     int px = coord.x; 
     int py = coord.y;
     if(vel > 0){

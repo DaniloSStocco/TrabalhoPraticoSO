@@ -8,7 +8,7 @@
 class GameManager{
 private:
     Arma arma;
-    counting_semaphore<20> limitador_pato{3}; //limite maior para quando quisermos aumentar o numero maximo
+    counting_semaphore<50> limitador_pato{3}; //limite maior para quando quisermos aumentar o numero maximo
     vector<thread> processos;
     binary_semaphore mutex_patos{1}; // garante que somente um processo mexa no vetor de patos por vez
     binary_semaphore mutex_estat{1};
@@ -21,6 +21,7 @@ public:
     GameManager();
     ~GameManager();
 
+    bool esta_rodando();
     void renderizar_tela();
     void atualizar_patos();
     void gerar_patos();

@@ -6,6 +6,9 @@ int main() {
 
     GameManager jogo;
 
-    this_thread::sleep_for(chrono::seconds(10000));
+    while (jogo.estat.jogo_rodando) {
+        this_thread::sleep_for(chrono::milliseconds(100));
+    }
+    
     return 0;
 }

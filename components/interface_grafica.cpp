@@ -6,7 +6,7 @@ Tela::Tela() {
 }
 
 Tela::~Tela() {
-    apagar();
+    // apagar();
     cout << "\033[?25h"; // mostra cursor
 }
 
